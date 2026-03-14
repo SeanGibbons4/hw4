@@ -1,7 +1,11 @@
 class PlacesController < ApplicationController
 
   def index
-    @places = Place.all
+    if @current_user
+      @places = Place.where({ "user_id" => @current_user["id"] })
+    else
+      @places = []
+    end
   end
 
   def show
@@ -17,22 +21,15 @@ class PlacesController < ApplicationController
   end
 
   def create
-    @place = Place.new
-    @place["name"] = params["name"]
-    @place.save
-
-    @entry = Entry.new
-    @entry["title"] = params["title"]
-    @entry["description"] = params["description"]
-    @entry["occurred_on"] = params["occurred_on"]
-    @entry["place_id"] = @place["id"]
-    @entry["user_id"] = @current_user["id"]
-    if params["image"].present?
-      @entry.image.attach(params["image"])
+    if @current_user
+      @place = Place.new
+      @place["name"] = params["name"]
+      @place["user_id"] = @current_user["id"]
+      @place.save
+      redirect_to "/places/#{@place["id"]}"
+    else
+      redirect_to "/login", alert: "Please log in first."
     end
-    @entry.save
-
-    redirect_to "/places/#{@place["id"]}"
   end
 
 end
