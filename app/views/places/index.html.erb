@@ -1,11 +1,11 @@
-<h1>Places</h1>
+<h1 class="fw-bold mb-5" style="font-size: 1.25rem;">Places</h1>
 
-<ul>
+<a href="/places/new" class="btn btn-outline-dark btn-lg fw-bold mb-4">New Place</a>
+
+<div class="list-group list-group-flush">
   <% for place in @places %>
-    <li><a href="/places/<%= place["id"] %>"><%= place["name"] %></a></li>
+    <a href="/places/<%= place["id"] %>" class="list-group-item list-group-item-action py-3">
+      <%= place["name"] %>
+    </a>
   <% end %>
-</ul>
-
-<p>
-  <a href="/places/new">New place</a>
-</p>
+</div>
