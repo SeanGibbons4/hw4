@@ -1,29 +1,13 @@
-<% if @current_user %>
-  <h1 class="fw-bold mb-2" style="font-size: 1.75rem;">Places</h1>
+<h1 class="fw-bold mb-2" style="font-size: 1.75rem;">Places</h1>
 
-  <a href="/places/new" class="btn btn-outline-dark btn-lg fw-bold mb-4">New Place</a>
+<a href="/places/new" class="btn btn-outline-dark btn-lg fw-bold mb-4">New Place</a>
 
-  <div>
-    <% for place in @places %>
-      <div class="py-2">
-        <a href="/places/<%= place["id"] %>" class="link-primary text-decoration-underline">
-          <%= place["name"] %>
-        </a>
-      </div>
-    <% end %>
-  </div>
-<% else %>
-  <h1 class="display-5 fw-bold mb-4">Login</h1>
-
-  <form action="/sessions" method="post">
-    <div class="mb-3">
-      <label for="email" class="form-label">Email</label>
-      <input type="text" name="email" id="email" class="form-control">
+<div>
+  <% for place in @places %>
+    <div class="py-2">
+      <a href="/places/<%= place["id"] %>" class="link-primary text-decoration-underline">
+        <%= place["name"] %>
+      </a>
     </div>
-    <div class="mb-3">
-      <label for="password" class="form-label">Password</label>
-      <input type="password" name="password" id="password" class="form-control">
-    </div>
-    <button class="btn btn-dark">Login</button>
-  </form>
-<% end %>
+  <% end %>
+</div>
